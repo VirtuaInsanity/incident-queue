@@ -1,0 +1,14 @@
+Limit (actual rows=10 loops=1)
+  Buffers: shared hit=736
+  ->  Sort (actual rows=10 loops=1)
+        Sort Key: opened_at DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=736
+        ->  Seq Scan on incident (actual rows=100 loops=1)
+              Filter: ((closed IS FALSE) AND (team = '42'::smallint))
+              Rows Removed by Filter: 99900
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=49
+Planning Time: 0.230 ms
+Execution Time: 4.105 ms
